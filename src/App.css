@@ -1,0 +1,361 @@
+@import 'reset-css';
+
+/* 
+  Theme Variables - Professional, Clean, Native-like
+  Ref: https://semi.design/en-US/start/introduction
+*/
+:root {
+  /* Brand Colors - Lark/Feishu Blue */
+  --color-primary: #3370ff;
+  --color-primary-hover: #4e83fd;
+  --color-primary-active: #2762ea;
+  --color-primary-bg: #e1eaff;
+
+  /* Neutral Colors - Tech Minimalist */
+  --color-bg-body: #ffffff;
+  --color-bg-hover: #f5f6f7;
+  --color-divider: #eff0f1;
+
+  /* Text Colors */
+  --color-text-title: #1f2329;
+  --color-text-body: #646a73;
+  --color-text-sub: #8f959e;
+  --color-text-placeholder: #bbbfc4;
+
+  /* Borders & Shadows */
+  --color-border: #dede1e3;
+  /* Subtle border */
+  --color-border-hover: #bbbfc4;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  /* Spacing */
+  --spacing-page: 24px;
+  --spacing-section: 32px;
+}
+
+body {
+  background-color: var(--color-bg-body);
+  color: var(--color-text-title);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 
+  Banner / Header Styling
+  Option A: Green-Blue Gradient + Star (星元) Decorations
+*/
+.banner-card {
+  background: linear-gradient(135deg, #3a9d5c 0%, #2a8a8a 35%, #2563a8 70%, #1e4d91 100%);
+  border-radius: 10px;
+  padding: 14px 16px 4px;
+  margin-bottom: 16px;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(42, 138, 138, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Star decoration - large star */
+.banner-card::before {
+  content: '✦';
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+
+/* Star decoration - small stars */
+.banner-card::after {
+  content: '✦  ✧';
+  position: absolute;
+  top: 8px;
+  right: 48px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  letter-spacing: 8px;
+  animation: starTwinkle 2.5s ease-in-out infinite 0.5s;
+}
+
+@keyframes starTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+.banner-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+  position: relative;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.banner-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.banner-tag {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.95);
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.banner-footer {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  opacity: 0.9;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2px;
+
+  position: relative;
+}
+
+.company-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.divider-vertical {
+  width: 1px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin: 0 8px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.2s;
+  padding: 4px 8px;
+  margin-left: -8px;
+  /* Offset padding */
+  border-radius: 4px;
+}
+
+.contact-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 
+  Section Styling
+*/
+.section {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-title);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  opacity: 0.95;
+}
+
+/* Field Rows */
+.field-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s;
+}
+
+.field-label {
+  font-size: 14px;
+  color: var(--color-text-body);
+  min-width: 80px;
+}
+
+.field-select {
+  flex: 1;
+}
+
+.add-field-btn {
+  margin-top: 8px !important;
+  margin-left: 92px;
+}
+
+/* 
+  Option Block - Minimalist Box 
+*/
+.option-block {
+  background-color: #fafafa;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  transition: border-color 0.2s;
+}
+
+.option-block:hover {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.option-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-body);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.helper-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.helper-note {
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.option-row {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+}
+
+/* 
+  Buttons & Actions
+*/
+.validation-box {
+  background: #fffcfc;
+  border: 1px solid #ffdcdc;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #f76560;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Progress & Results */
+.progress-block {
+  margin-top: 24px;
+  padding-top: 24px;
+}
+
+.result-block {
+  margin-top: 32px;
+  background: #f8fff9;
+  border: 1px solid #d9f7be;
+  border-radius: var(--radius-sm);
+  padding: 20px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-text-body);
+}
+
+.result-row:first-of-type {
+  margin-top: 12px;
+}
+
+/* Error Modal */
+.error-list {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+}
+
+.error-item {
+  padding: 10px;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 12px;
+}
+
+.error-item:last-child {
+  border-bottom: none;
+}
+
+.error-id {
+  color: var(--color-text-title);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.error-msg {
+  color: #ff4d4f;
+}
+
+/* Semi UI Overrides */
+:global(.semi-select) {
+  border-radius: var(--radius-sm) !important;
+}
+
+:global(.semi-button) {
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+}
