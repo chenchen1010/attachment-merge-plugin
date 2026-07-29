@@ -165,11 +165,11 @@ export default function App() {
     if (targetScope === 'all') {
       return await table.getRecordIdList();
     }
-    const activeView = await table.getActiveView();
-    if (targetScope === 'view') {
-      const ids = await activeView.getVisibleRecordIdList();
-      return ids.filter((id): id is string => Boolean(id));
+    if (targetScope === 'selected') {
+      const selection = await bitable.base.getSelection();
+      return selection.recordId ? [selection.recordId] : [];
     }
+    const activeView = await table.getActiveView();
     const ids = await activeView.getVisibleRecordIdList();
     return ids.filter((id: string | undefined): id is string => Boolean(id));
   }, [table]);
@@ -481,7 +481,7 @@ export default function App() {
 
       <section className="section">
         <span className="section-title">{t('targetField')}</span>
-        <div className="field-row">
+        <div className="field-row target-field-row">
           <Select
             className="field-select"
             placeholder={t('selectField')}
@@ -493,6 +493,7 @@ export default function App() {
           />
           <Button
             theme="light"
+            className="create-target-btn"
             loading={creatingTargetField}
             onClick={handleCreateTargetField}
             disabled={processing}
@@ -508,11 +509,29 @@ export default function App() {
         <span className="section-title">{t('processOptions')}</span>
         <div className="option-block">
           <div className="option-label">{t('processScope')}</div>
-          <Radio.Group value={scope} onChange={(e) => handleScopeChange(e.target.value as Scope)} disabled={processing}>
-            <Radio value="selected">{t('scopeSelected')}</Radio>
-            <Radio value="view">{t('scopeView')}</Radio>
-            <Radio value="all">{t('scopeAll')}</Radio>
-          </Radio.Group>
+          <div className="scope-radio-group">
+            <Radio
+              checked={scope === 'selected'}
+              disabled={processing}
+              onChange={() => handleScopeChange('selected')}
+            >
+              {t('scopeSelected')}
+            </Radio>
+            <Radio
+              checked={scope === 'view'}
+              disabled={processing}
+              onChange={() => handleScopeChange('view')}
+            >
+              {t('scopeView')}
+            </Radio>
+            <Radio
+              checked={scope === 'all'}
+              disabled={processing}
+              onChange={() => handleScopeChange('all')}
+            >
+              {t('scopeAll')}
+            </Radio>
+          </div>
           <div className="helper-row">
             <Typography.Text type="secondary">{t('estimatedCount', { count: estimatedCount || 0 })}</Typography.Text>
             <Typography.Text type="tertiary" className="helper-note">{t('estimateHint')}</Typography.Text>

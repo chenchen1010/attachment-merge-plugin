@@ -23,3 +23,9 @@ pnpm-lock.yaml
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+node_modules/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
